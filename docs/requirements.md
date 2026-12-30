@@ -17,7 +17,7 @@
 - **Live FX rate APIs:** Using a static seeded `fx_rates` table keeps the app deterministic, fast, and demo-safe offline.
 - **CSV/Excel bulk import-export:** Can be added cleanly in v2 once the core schema and validations are proven.
 
-## 4. Open Assumptions (Pending HR Reply)
-- Base annual salary is modeled for v1 (bonus/equity/tax deferred).
-- All cross-country analytics normalize to USD using static FX rates.
-- Single HR Manager persona without complex multi-role permissions.
+## 4. Confirmed Scope Decisions (Aligned with HR)
+- **Multi-Currency Handling:** Store original `currency` and `annual_base_salary` per employee, and normalize cross-country analytics to **USD** using a seeded static `fx_rates` table (deterministic, offline-safe; live FX rates omitted).
+- **Compensation Scope:** **Annual gross base salary** for full-time employees only. Bonuses, equity, and tax deductions are deliberately omitted to keep data modeling focused on compensation visibility.
+- **Authentication & Roles:** Single **HR Manager** persona; full authentication, RBAC, and SSO are intentionally skipped so effort stays on core salary management and analytics.
