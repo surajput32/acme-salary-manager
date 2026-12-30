@@ -40,8 +40,6 @@ class CreateSalaryManagement < ActiveRecord::Migration[8.1]
       t.decimal :new_salary_usd, precision: 14, scale: 2
       t.string :currency
       t.string :reason, null: false
-      t.datetime :changed_at, null: false
-
       t.timestamps
     end
     add_foreign_key :salary_revisions, :fx_rates, column: :currency, primary_key: :currency

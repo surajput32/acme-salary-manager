@@ -3,7 +3,7 @@ class SalaryRevision < ApplicationRecord
   belongs_to :fx_rate, foreign_key: :currency, primary_key: :currency,
              inverse_of: :salary_revisions, optional: true
 
-  validates :reason, :changed_at, presence: true
+  validates :reason, presence: true
   validates :old_salary, :new_salary, :old_salary_usd, :new_salary_usd,
             numericality: { greater_than: 0 }, allow_nil: true
   validate :currency_must_exist_in_fx_rates

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_090133) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_111055) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -53,7 +53,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_090133) do
     t.decimal "new_salary_usd", precision: 14, scale: 2
     t.string "currency"
     t.string "reason", null: false
-    t.datetime "changed_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["employee_id"], name: "index_salary_revisions_on_employee_id"
