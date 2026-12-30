@@ -11,9 +11,13 @@
 - Write fast, deterministic RSpec unit/request tests for core logic and edge cases.
 - Use static FX rates for currency normalization unless explicitly asked otherwise.
 
-## AI Workflow Logging
-- At the end of each completed feature or milestone, remind me to update (or update when asked) `docs/ai-workflow.md` with:
-  1. Prompt / goal
-  2. Files changed
-  3. Key architectural decisions & trade-offs
-  4. Bugs caught or refactored
+## AI Workflow Logging (Automatic)
+- After completing any feature, migration, refactor, or bug fix, **automatically append** a new entry to `docs/ai-workflow.md` before concluding your response.
+- Do not ask for permission to update it and do not overwrite previous entries.
+- Use this exact Markdown format for every entry:
+
+### [YYYY-MM-DD] <Short Milestone Title>
+- **Prompt / Goal:** <1–2 sentence summary of what I asked>
+- **Files Changed:** <bullet or comma-separated list>
+- **Key Decisions & Trade-offs:** <why we chose this approach>
+- **Issues Caught / Refactored:** <any bugs, redundant indexes, or adjustments made>
