@@ -37,9 +37,30 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Key architectural decisions & trade-offs:** Kept `patch :salary, on: :member` because Rails infers the route action from the named member route. Explicitly setting `action: :salary` was redundant and added no behavior.
 - **Bugs caught or refactored:** Removed a redundant route option without changing the URL, helper, or controller action. Route verification confirmed `PATCH /api/v1/employees/:id/salary` still resolves to `api/v1/employees#salary`.
 
+## Milestone — React HR Salary Management dashboard scaffolding and packages
+
+- **Prompt / goal:** Scaffold the React + TypeScript + Vite frontend and install the packages needed by the ACME Salary Management dashboard.
+- **Files changed:** `frontend/.gitignore`, `frontend/README.md`, `frontend/eslint.config.js`, `frontend/index.html`, `frontend/package.json`, `frontend/package-lock.json`, `frontend/public/*`, `frontend/tsconfig*.json`, `frontend/vite.config.ts`, `frontend/src/main.tsx`, `frontend/src/App.tsx`, `frontend/src/App.css`, `frontend/src/index.css`, `frontend/src/assets/*`.
+- **Key architectural decisions & trade-offs:** Kept the Vite scaffold as a separate commit with TypeScript bundler configuration, React/Vite plugins, ESLint, Recharts, Lucide, and the starter entry point. The scaffold commit intentionally contains only setup and starter UI so feature review can begin from a clean package/config baseline.
+- **Bugs caught or refactored:** The original dashboard commit combined scaffold, packages, and feature code. It was reset and split so package/scaffold changes are independently reviewable.
+
 ## Milestone — Frontend scaffold cleanup
 
 - **Prompt / goal:** Remove unused Vite starter assets and packages that were not referenced by the ACME dashboard.
 - **Files changed:** `frontend/src/assets/*`, `frontend/public/icons.svg`, `frontend/package.json`, `frontend/package-lock.json`, `docs/ai-workflow.md`.
 - **Key architectural decisions & trade-offs:** Kept the Vite favicon and React/Vite packages. Removed only unused starter assets and unused Tailwind/devtools packages; the app uses custom CSS and does not import Tailwind or devtools packages.
-- **Bugs caught or refactored:** No runtime behavior changed. The cleanup reduces scaffold noise and package-lock size without affecting the dashboard feature code.
+- **Bugs caught or refactored:** No runtime behavior changed. The cleanup reduces scaffold noise and package-lock size without affecting dashboard feature code.
+
+## Milestone — React HR Salary Management dashboard feature implementation
+
+- **Prompt / goal:** Build the responsive HR Salary Management dashboard feature set on top of the scaffold, including analytics charts, directory search/filter/sort/pagination, employee detail drawer, salary updates, loading/empty/error states, and automatic refresh.
+- **Files changed:** `frontend/src/App.tsx`, `frontend/src/App.css`, `frontend/src/index.css`, `frontend/src/api/*.ts`, `frontend/src/hooks/useDebouncedValue.ts`, `frontend/src/utils/format.ts`, `frontend/src/components/*.tsx`, `frontend/.env.example`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Used a typed fetch client with `VITE_API_BASE_URL` and the `http://localhost:3000/api/v1` fallback. Kept API types under `src/api`, reusable UI under `src/components`, and server-side query parameters mapped directly to Rails. Analytics uses Recharts and SQL-provided breakdowns; directory search is debounced 300ms and table sorting/pagination remain server-side. Salary updates submit direct JSON parameters, display 422 errors, close/refresh the drawer after success, and increment directory/analytics refresh keys so both views update when revisited.
+- **Bugs caught or refactored:** The starter Vite UI was replaced with the dashboard. The update endpoint returns the employee without embedded revisions, so the typed update client returns `Employee` and the drawer reloads the detail endpoint after save. ESLint's React effect rule initially flagged synchronous loading-state updates inside effects; initial loading remains true, while refresh effects only fetch and update data asynchronously.
+
+## Milestone — Staff-level monorepo README
+
+- **Prompt / goal:** Create a concise Staff-level root README for the ACME Salary Management monorepo and replace backend/frontend boilerplate with pointers to the root source of truth.
+- **Files changed:** `README.md`, `backend/README.md`, `frontend/README.md`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** The root README documents the actual Rails routes, PostgreSQL schema, deterministic seed, frontend package scripts, and API base URL. Architecture notes explain the composite `(country, department)` leftmost-prefix index, cached `salary_usd`, string lookup columns, static FX rates, and single HR persona. The current schema has no standalone `country` index; the README states that a redundant standalone index was intentionally removed/omitted, while accurately noting the composite supports country-only filters.
+- **Bugs caught or refactored:** Removed default Rails/Vite boilerplate from subdirectory READMEs so setup and architecture have one maintained source. The README uses the actual seed behavior (`db:seed` upserts six FX rates and bulk-inserts 10,000 employees) and actual frontend fallback URL.
