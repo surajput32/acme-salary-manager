@@ -25,8 +25,10 @@ DEPARTMENTS = {
   "Operations" => ["Operations Analyst", "Project Manager", "Operations Manager"]
 }.freeze
 
-FIRST_NAMES = %w[Aarav Amelia Arjun Ava Benjamin Chloe Daniel Emma Ethan Grace Liam Maya Noah Olivia Priya Ravi Sofia Theo Zara].freeze
-LAST_NAMES = %w[Anderson Brown Chen Davis Garcia Gupta Hernandez Ivanov Johnson Kumar Lee Martin Patel Robinson Singh Williams Wilson Zhao].freeze
+FIRST_NAMES = %w[Aarav Amelia Arjun Ava Benjamin Chloe Daniel Emma Ethan Grace Henry Liam Maya Noah Olivia Priya Ravi Sofia Theo Zara].freeze
+LAST_NAMES = %w[Anderson Brown Chen Clark Davis Garcia Gupta Hernandez Ivanov Johnson King Kumar Lee Lopez Martin Moore Patel Robinson Singh Taylor Thomas Walker Williams Wilson Zhao].freeze
+MIDDLE_INITIALS = %w[A B C D E F G H I J K L M N O P Q R S T].freeze
+DUPLICATE_NAME_PAIRS = { 0 => 10, 1 => 11, 2 => 12 }.freeze
 LEVELS = %w[L1 L2 L3 L4 L5].freeze
 LEVEL_MULTIPLIERS = [0.7, 0.85, 1.0, 1.25, 1.55].freeze
 BASE_SALARIES = {
@@ -54,7 +56,10 @@ employees = 10_000.times.map do |index|
   level_index = (index * 3 + index / 10) % LEVELS.length
   level = LEVELS.fetch(level_index)
   job_title = DEPARTMENTS.fetch(department).fetch((index + level_index) % 3)
-  full_name = "#{FIRST_NAMES.fetch(index % FIRST_NAMES.length)} #{LAST_NAMES.fetch((index * 7) % LAST_NAMES.length)}"
+  name_index = DUPLICATE_NAME_PAIRS.fetch(index, index)
+  full_name = "#{FIRST_NAMES.fetch(name_index % FIRST_NAMES.length)} " \
+    "#{MIDDLE_INITIALS.fetch((name_index / (FIRST_NAMES.length * LAST_NAMES.length)) % MIDDLE_INITIALS.length)}. " \
+    "#{LAST_NAMES.fetch((name_index / FIRST_NAMES.length) % LAST_NAMES.length)}"
   code = "EMP-#{(index + 1).to_s.rjust(6, '0')}"
   annual_salary = (BASE_SALARIES.fetch(department) * LEVEL_MULTIPLIERS.fetch(level_index) *
     (1 + ((index * 37) % 21) / 100.0)).round(2)
@@ -77,5 +82,5 @@ employees = 10_000.times.map do |index|
 end
 
 employees.each_slice(1_000) do |batch|
-  Employee.insert_all(batch, unique_by: :employee_code)
+  Employee.upsert_all(batch, unique_by: :employee_code, update_only: [:full_name])
 end

@@ -64,3 +64,10 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Files changed:** `README.md`, `backend/README.md`, `frontend/README.md`, `docs/ai-workflow.md`.
 - **Key architectural decisions & trade-offs:** The root README documents the actual Rails routes, PostgreSQL schema, deterministic seed, frontend package scripts, and API base URL. Architecture notes explain the composite `(country, department)` leftmost-prefix index, cached `salary_usd`, string lookup columns, static FX rates, and single HR persona. The current schema has no standalone `country` index; the README states that a redundant standalone index was intentionally removed/omitted, while accurately noting the composite supports country-only filters.
 - **Bugs caught or refactored:** Removed default Rails/Vite boilerplate from subdirectory READMEs so setup and architecture have one maintained source. The README uses the actual seed behavior (`db:seed` upserts six FX rates and bulk-inserts 10,000 employees) and actual frontend fallback URL.
+
+## Milestone — Seed name uniqueness cleanup
+
+- **Prompt / goal:** Reduce exact full-name duplication in the deterministic 10,000-employee seed and ensure rerunning the seed updates existing seeded names without overwriting salary changes.
+- **Files changed:** `backend/db/seeds.rb`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Generated names from 20 first names × 25 last names × 20 middle initials, producing 10,000 deterministic combinations. Three deliberate duplicate pairs remain with two occurrences each so the seed contains only three exact duplicate names. `upsert_all` now updates only `full_name` on existing employee codes, preserving salary updates and other user data while repairing old seeded names.
+- **Bugs caught or refactored:** The previous periodic mapping repeated every exact full name 100 times. The new mapping makes each generated combination unique and prevents the directory from appearing to show repeated employee rows.
