@@ -36,3 +36,10 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Files changed:** `backend/config/routes.rb`, `docs/ai-workflow.md`.
 - **Key architectural decisions & trade-offs:** Kept `patch :salary, on: :member` because Rails infers the route action from the named member route. Explicitly setting `action: :salary` was redundant and added no behavior.
 - **Bugs caught or refactored:** Removed a redundant route option without changing the URL, helper, or controller action. Route verification confirmed `PATCH /api/v1/employees/:id/salary` still resolves to `api/v1/employees#salary`.
+
+## Milestone — Frontend scaffold cleanup
+
+- **Prompt / goal:** Remove unused Vite starter assets and packages that were not referenced by the ACME dashboard.
+- **Files changed:** `frontend/src/assets/*`, `frontend/public/icons.svg`, `frontend/package.json`, `frontend/package-lock.json`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Kept the Vite favicon and React/Vite packages. Removed only unused starter assets and unused Tailwind/devtools packages; the app uses custom CSS and does not import Tailwind or devtools packages.
+- **Bugs caught or refactored:** No runtime behavior changed. The cleanup reduces scaffold noise and package-lock size without affecting the dashboard feature code.
