@@ -39,7 +39,7 @@ jobs:
 
       - name: Prepare test database
         working-directory: backend
-        run: bundle exec rails db:prepare
+        run: bundle exec rails db:drop db:create db:schema:load
 
       - name: Run RSpec
         working-directory: backend
