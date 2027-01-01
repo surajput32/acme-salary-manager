@@ -65,6 +65,13 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Key architectural decisions & trade-offs:** The root README documents the actual Rails routes, PostgreSQL schema, deterministic seed, frontend package scripts, and API base URL. Architecture notes explain the composite `(country, department)` leftmost-prefix index, cached `salary_usd`, string lookup columns, static FX rates, and single HR persona. The current schema has no standalone `country` index; the README states that a redundant standalone index was intentionally removed/omitted, while accurately noting the composite supports country-only filters.
 - **Bugs caught or refactored:** Removed default Rails/Vite boilerplate from subdirectory READMEs so setup and architecture have one maintained source. The README uses the actual seed behavior (`db:seed` upserts six FX rates and bulk-inserts 10,000 employees) and actual frontend fallback URL.
 
+## Milestone — PR-only backend test and conditional deploy workflows
+
+- **Prompt / goal:** Move the backend CI workflow to the repository root, run backend tests on pull requests targeting main, and gate backend/frontend deployments by changed paths and successful validation.
+- **Files changed:** `.github/workflows/backend-ci-test.yml`, `.github/workflows/backend-deploy.yml`, `.github/workflows/frontend-ci-test.yml`, `.github/workflows/frontend-deploy.yml`, `backend/.github/workflows/ci.yml`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** The backend PR workflow is intentionally PR-only and has no push trigger, so it does not run on merges to main. A separate backend deploy workflow runs on backend changes pushed to main, reruns RSpec, then calls the Render deploy hook. Frontend PR validation and frontend deploy hooks are separate, with Vercel deployment triggered only after lint/build succeeds. Path filters keep frontend/backend validations and deployments independent.
+- **Bugs caught or refactored:** GitHub Actions ignores workflows under `backend/.github/workflows`; the existing CI file was moved to root. The new backend PR workflow adds PostgreSQL and RSpec, while preserving the existing Brakeman/Bundler Audit/RuboCop checks.
+
 ## Milestone — Seed name uniqueness cleanup
 
 - **Prompt / goal:** Reduce exact full-name duplication in the deterministic 10,000-employee seed and ensure rerunning the seed updates existing seeded names without overwriting salary changes.
