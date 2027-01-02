@@ -39,7 +39,7 @@ export default function DirectoryView({ refreshKey, onSalarySaved }: Props) {
     let active = true
     getEmployees({
       page,
-      per_page: 25,
+      per_page: 10,
       q: debouncedQuery,
       country,
       department,
@@ -76,7 +76,7 @@ export default function DirectoryView({ refreshKey, onSalarySaved }: Props) {
   return (
     <div className="page">
       <div className="page-heading">
-        <div><span className="eyebrow">People & compensation</span><h1>Employee Directory</h1></div>
+        <div><span className="eyebrow">People & compensation</span></div>
         {employees && <span className="count-pill">{employees.meta.total_count.toLocaleString()} employees</span>}
       </div>
 

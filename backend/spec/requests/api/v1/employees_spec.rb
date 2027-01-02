@@ -98,5 +98,17 @@ RSpec.describe "Api::V1::Employees", type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
       expect(JSON.parse(response.body)["errors"]).to include("Reason can't be blank")
     end
+
+    it "returns a readable 422 for salary above database precision" do
+      employee = create(:employee)
+
+      patch "/api/v1/employees/#{employee.id}/salary",
+            params: { annual_base_salary: "1000000000000.00", reason: "Large update" }, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(JSON.parse(response.body)["errors"]).to include(
+        "Annual base salary must be less than or equal to 999999999999.99"
+      )
+    end
   end
 end

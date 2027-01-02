@@ -25,7 +25,16 @@ export default function EmployeeTable({ employees, sortColumn, sortDirection, on
   return (
     <div className="table-card">
       <div className="table-scroll">
-        <table>
+        <table className="employee-table">
+          <colgroup>
+            <col className="col-employee" />
+            <col className="col-country" />
+            <col className="col-department" />
+            <col className="col-level" />
+            <col className="col-salary" />
+            <col className="col-hired" />
+            <col className="col-details" />
+          </colgroup>
           <thead>
             <tr>
               {columns.map((column) => (

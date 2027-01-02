@@ -46,8 +46,7 @@ export default function AnalyticsView({ refreshKey }: { refreshKey: number }) {
   return (
     <div className="page">
       <div className="page-heading">
-        <div><span className="eyebrow">Organization overview</span><h1>Compensation Analytics</h1></div>
-        <span className="live-pill">Live from PostgreSQL</span>
+        <div><span className="eyebrow">Organization overview</span></div>
       </div>
       <section className="kpi-grid">
         {kpis.map(({ label, value, icon: Icon, tone }) => (
@@ -58,6 +57,10 @@ export default function AnalyticsView({ refreshKey }: { refreshKey: number }) {
           </article>
         ))}
       </section>
+      <div className="chart-legend" aria-label="Chart series">
+        <span><i className="average-dot" /> Average salary</span>
+        <span><i className="payroll-dot" /> Total payroll</span>
+      </div>
       <section className="chart-grid">
         <AnalyticsChart title="Average & payroll by country" data={data.breakdowns.country} groupKey="country" />
         <AnalyticsChart title="Average & payroll by department" data={data.breakdowns.department} groupKey="department" />

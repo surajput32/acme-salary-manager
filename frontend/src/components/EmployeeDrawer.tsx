@@ -12,6 +12,8 @@ interface Props {
   onSaved: () => void
 }
 
+const MAX_ANNUAL_BASE_SALARY = 999_999_999_999.99
+
 export default function EmployeeDrawer({ employeeId, onClose, onSaved }: Props) {
   const [employee, setEmployee] = useState<EmployeeDetail | null>(null)
   const [loading, setLoading] = useState(true)
@@ -38,6 +40,11 @@ export default function EmployeeDrawer({ employeeId, onClose, onSaved }: Props) 
 
   const saveSalary = async (event: FormEvent) => {
     event.preventDefault()
+    const numericSalary = Number(salary)
+    if (!Number.isFinite(numericSalary) || numericSalary <= 0 || numericSalary > MAX_ANNUAL_BASE_SALARY) {
+      setValidationErrors(["Annual base salary must be greater than 0 and 999999999999.99 or less"])
+      return
+    }
     setSaving(true)
     setValidationErrors([])
     setError('')
@@ -80,7 +87,15 @@ export default function EmployeeDrawer({ employeeId, onClose, onSaved }: Props) 
             <form className="salary-form" onSubmit={saveSalary}>
               <h3>Update annual base salary</h3>
               <label>New annual base salary ({employee.currency})
-                <input type="number" min="0.01" step="0.01" value={salary} onChange={(event) => setSalary(event.target.value)} required />
+                <input
+                  type="number"
+                  min="0.01"
+                  max="999999999999.99"
+                  step="0.01"
+                  value={salary}
+                  onChange={(event) => setSalary(event.target.value)}
+                  required
+                />
               </label>
               <label>Reason <span>Required</span>
                 <textarea value={reason} onChange={(event) => setReason(event.target.value)} required rows={3} placeholder="e.g. Annual compensation review" />

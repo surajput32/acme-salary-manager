@@ -58,6 +58,20 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Key architectural decisions & trade-offs:** Used a typed fetch client with `VITE_API_BASE_URL` and the `http://localhost:3000/api/v1` fallback. Kept API types under `src/api`, reusable UI under `src/components`, and server-side query parameters mapped directly to Rails. Analytics uses Recharts and SQL-provided breakdowns; directory search is debounced 300ms and table sorting/pagination remain server-side. Salary updates submit direct JSON parameters, display 422 errors, close/refresh the drawer after success, and increment directory/analytics refresh keys so both views update when revisited.
 - **Bugs caught or refactored:** The starter Vite UI was replaced with the dashboard. The update endpoint returns the employee without embedded revisions, so the typed update client returns `Employee` and the drawer reloads the detail endpoint after save. ESLint's React effect rule initially flagged synchronous loading-state updates inside effects; initial loading remains true, while refresh effects only fetch and update data asynchronously.
 
+## Milestone — Directory, analytics, and salary validation UI improvements
+
+- **Prompt / goal:** Reduce directory/analytics empty space, keep table columns fixed on desktop with responsive mobile fallback, reduce rows/page and row height, keep pagination accessible, remove duplicate page titles, fit analytics charts on one laptop screen, simplify chart legend/x labels, and prevent oversized salary updates from returning 500.
+- **Files changed:** `frontend/src/App.css`, `frontend/src/components/DirectoryView.tsx`, `frontend/src/components/EmployeeTable.tsx`, `frontend/src/components/EmployeeDrawer.tsx`, `frontend/src/components/AnalyticsView.tsx`, `frontend/src/components/AnalyticsChart.tsx`, `backend/app/models/employee.rb`, `backend/spec/models/employee_spec.rb`, `backend/spec/requests/api/v1/employees_spec.rb`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Kept desktop table columns fixed with `table-layout: fixed` and explicit widths, while preserving horizontal scrolling on narrow devices. Reduced directory page size to 10, row padding/avatar size, and made pagination sticky on desktop with static fallback on mobile. Analytics now uses three chart columns on laptop widths, a shared legend, abbreviated x labels with full-name tooltips, and current-dollar-to-k tick formatting. Salary UI uses database precision maximum `999999999999.99`; backend model validation enforces the same maximum and rejects converted USD values above database precision with readable errors.
+- **Bugs caught or refactored:** The old dynamic SQL Brakeman warnings were not present on latest main because the merged Arel refactor was retained. Oversized salary values could exceed PostgreSQL decimal precision and return 500; model validation now returns 422 before persistence. RSpec increased to 25 examples, all passing.
+
+## Milestone — Analytics spacing cleanup
+
+- **Prompt / goal:** Remove the live PostgreSQL status text and eliminate empty space below chart x-axis labels.
+- **Files changed:** `frontend/src/components/AnalyticsView.tsx`, `frontend/src/components/AnalyticsChart.tsx`, `frontend/src/App.css`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Removed the status pill because the page is always live from the API. Reduced the Recharts bottom margin from 55 to 8 while retaining the XAxis height of 55, so the axis label area is reserved once instead of being double-counted.
+- **Bugs caught or refactored:** The chart had a second bottom margin in addition to XAxis height, creating excess empty space after the x-axis.
+
 ## Milestone — Staff-level monorepo README
 
 - **Prompt / goal:** Create a concise Staff-level root README for the ACME Salary Management monorepo and replace backend/frontend boilerplate with pointers to the root source of truth.

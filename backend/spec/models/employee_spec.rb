@@ -17,6 +17,25 @@ RSpec.describe Employee, type: :model do
     expect(employee).not_to be_valid
   end
 
+  it "rejects an annual salary above database precision" do
+    employee.annual_base_salary = BigDecimal("1000000000000.00")
+    expect(employee).not_to be_valid
+    expect(employee.errors[:annual_base_salary]).to include(
+      "must be less than or equal to 999999999999.99"
+    )
+  end
+
+  it "rejects a converted USD salary above database precision" do
+    create(:fx_rate, currency: "GBP", rate_to_usd: 1.27)
+    employee.currency = "GBP"
+    employee.annual_base_salary = BigDecimal("999999999999.99")
+
+    expect(employee).not_to be_valid
+    expect(employee.errors[:annual_base_salary]).to include(
+      "is too large for this currency conversion"
+    )
+  end
+
   it "requires an annual base salary" do
     employee.annual_base_salary = nil
 
