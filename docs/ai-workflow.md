@@ -79,6 +79,13 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Key architectural decisions & trade-offs:** The root README documents the actual Rails routes, PostgreSQL schema, deterministic seed, frontend package scripts, and API base URL. Architecture notes explain the composite `(country, department)` leftmost-prefix index, cached `salary_usd`, string lookup columns, static FX rates, and single HR persona. The current schema has no standalone `country` index; the README states that a redundant standalone index was intentionally removed/omitted, while accurately noting the composite supports country-only filters.
 - **Bugs caught or refactored:** Removed default Rails/Vite boilerplate from subdirectory READMEs so setup and architecture have one maintained source. The README uses the actual seed behavior (`db:seed` upserts six FX rates and bulk-inserts 10,000 employees) and actual frontend fallback URL.
 
+## Milestone — README current-state refresh
+
+- **Prompt / goal:** Update the root README to match the current code, UI, seed, validation, CI/CD, and deployment setup.
+- **Files changed:** `README.md`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Documented the current 10-row directory, fixed desktop table columns, sticky pagination, compact three-chart analytics layout, shared chart legend, salary precision validation, deterministic name generation, and idempotent upsert behavior. Added exact GitHub Actions workflow behavior, GitHub secret names, Render/Vercel hook setup, Vercel project/repository/branch/root-directory settings, and frontend lint/build commands.
+- **Bugs caught or refactored:** Replaced stale README statements about 25-row pagination, bulk-insert-only seeding, and production deployment configuration as future work. The README now distinguishes hook-only deployment from Vercel Git auto-deploy and documents that the Vercel project must connect to the current `surajput32/acme-salary-manager` repository.
+
 ## Milestone — Backend PR CI lint and security fixes
 
 - **Prompt / goal:** Fix the backend PR workflow build failures reported by RuboCop and Brakeman while keeping RSpec green.
