@@ -1,6 +1,12 @@
 module Api
   module V1
     class AnalyticsController < ApplicationController
+      BREAKDOWN_COLUMNS = {
+        "country" => Employee.arel_table[:country],
+        "department" => Employee.arel_table[:department],
+        "level" => Employee.arel_table[:level]
+      }.freeze
+
       def summary
         relation = EmployeeQuery.new(params).relation
         render json: {
@@ -26,11 +32,12 @@ module Api
         relation.pick(Arel.sql(expression))
       end
 
-      def breakdown(relation, column)
+      def breakdown(relation, key)
+        column = BREAKDOWN_COLUMNS.fetch(key)
         relation
-          .group("employees.#{column}")
+          .group(column)
           .select(
-            "employees.#{column} AS group_value",
+            column.as("group_value"),
             "COUNT(*) AS headcount",
             "SUM(employees.salary_usd) AS payroll_usd",
             "AVG(employees.salary_usd) AS avg_salary_usd",
@@ -38,10 +45,10 @@ module Api
             "MAX(employees.salary_usd) AS max_salary_usd",
             "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY employees.salary_usd) AS median_salary_usd"
           )
-          .order(Arel.sql("employees.#{column} ASC"))
+          .order(column.asc)
           .map do |row|
             {
-              column => row.group_value,
+              key => row.group_value,
               headcount: row.headcount.to_i,
               payroll_usd: row.payroll_usd,
               avg_salary_usd: row.avg_salary_usd,

@@ -65,6 +65,13 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Key architectural decisions & trade-offs:** The root README documents the actual Rails routes, PostgreSQL schema, deterministic seed, frontend package scripts, and API base URL. Architecture notes explain the composite `(country, department)` leftmost-prefix index, cached `salary_usd`, string lookup columns, static FX rates, and single HR persona. The current schema has no standalone `country` index; the README states that a redundant standalone index was intentionally removed/omitted, while accurately noting the composite supports country-only filters.
 - **Bugs caught or refactored:** Removed default Rails/Vite boilerplate from subdirectory READMEs so setup and architecture have one maintained source. The README uses the actual seed behavior (`db:seed` upserts six FX rates and bulk-inserts 10,000 employees) and actual frontend fallback URL.
 
+## Milestone — Backend PR CI lint and security fixes
+
+- **Prompt / goal:** Fix the backend PR workflow build failures reported by RuboCop and Brakeman while keeping RSpec green.
+- **Files changed:** `backend/app/services/employee_query.rb`, `backend/app/controllers/api/v1/analytics_controller.rb`, `backend/config/initializers/cors.rb`, `backend/config/routes.rb`, `backend/db/migrate/20261230090133_create_salary_management.rb`, `backend/db/seeds.rb`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Replaced dynamic sort SQL with Arel attributes and `asc`/`desc`, and replaced analytics group/order interpolation with a fixed whitelist of Arel attributes. RuboCop array-spacing offenses were corrected in generated/configuration/seed files.
+- **Bugs caught or refactored:** Brakeman flagged two whitelisted dynamic SQL paths as possible injection. The refactor removes interpolation from those paths. RuboCop reported 24 array-spacing offenses, all corrected. RSpec remained at 22 examples with 0 failures.
+
 ## Milestone — PR-only backend test and conditional deploy workflows
 
 - **Prompt / goal:** Move the backend CI workflow to the repository root, run backend tests on pull requests targeting main, and gate backend/frontend deployments by changed paths and successful validation.

@@ -17,12 +17,12 @@ COUNTRIES = {
 }.freeze
 
 DEPARTMENTS = {
-  "Engineering" => ["Software Engineer", "DevOps Engineer", "Engineering Manager"],
-  "Sales" => ["Account Executive", "Sales Manager", "Sales Operations Analyst"],
-  "Finance" => ["Financial Analyst", "Accountant", "Finance Manager"],
-  "Human Resources" => ["HR Business Partner", "Recruiter", "HR Manager"],
-  "Marketing" => ["Marketing Specialist", "Content Strategist", "Marketing Manager"],
-  "Operations" => ["Operations Analyst", "Project Manager", "Operations Manager"]
+  "Engineering" => [ "Software Engineer", "DevOps Engineer", "Engineering Manager" ],
+  "Sales" => [ "Account Executive", "Sales Manager", "Sales Operations Analyst" ],
+  "Finance" => [ "Financial Analyst", "Accountant", "Finance Manager" ],
+  "Human Resources" => [ "HR Business Partner", "Recruiter", "HR Manager" ],
+  "Marketing" => [ "Marketing Specialist", "Content Strategist", "Marketing Manager" ],
+  "Operations" => [ "Operations Analyst", "Project Manager", "Operations Manager" ]
 }.freeze
 
 FIRST_NAMES = %w[Aarav Amelia Arjun Ava Benjamin Chloe Daniel Emma Ethan Grace Henry Liam Maya Noah Olivia Priya Ravi Sofia Theo Zara].freeze
@@ -30,7 +30,7 @@ LAST_NAMES = %w[Anderson Brown Chen Clark Davis Garcia Gupta Hernandez Ivanov Jo
 MIDDLE_INITIALS = %w[A B C D E F G H I J K L M N O P Q R S T].freeze
 DUPLICATE_NAME_PAIRS = { 0 => 10, 1 => 11, 2 => 12 }.freeze
 LEVELS = %w[L1 L2 L3 L4 L5].freeze
-LEVEL_MULTIPLIERS = [0.7, 0.85, 1.0, 1.25, 1.55].freeze
+LEVEL_MULTIPLIERS = [ 0.7, 0.85, 1.0, 1.25, 1.55 ].freeze
 BASE_SALARIES = {
   "Engineering" => 72_000,
   "Sales" => 62_000,
@@ -43,7 +43,7 @@ BASE_SALARIES = {
 FxRate.upsert_all(
   FX_RATES.map { |currency, rate| { currency:, rate_to_usd: rate } },
   unique_by: :currency,
-  update_only: [:rate_to_usd]
+  update_only: [ :rate_to_usd ]
 )
 
 country_names = COUNTRIES.keys
@@ -82,5 +82,5 @@ employees = 10_000.times.map do |index|
 end
 
 employees.each_slice(1_000) do |batch|
-  Employee.upsert_all(batch, unique_by: :employee_code, update_only: [:full_name])
+  Employee.upsert_all(batch, unique_by: :employee_code, update_only: [ :full_name ])
 end

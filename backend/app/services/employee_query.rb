@@ -1,11 +1,11 @@
 class EmployeeQuery
   SORT_COLUMNS = {
-    "full_name" => "employees.full_name",
-    "country" => "employees.country",
-    "department" => "employees.department",
-    "level" => "employees.level",
-    "salary_usd" => "employees.salary_usd",
-    "hired_on" => "employees.hired_on"
+    "full_name" => Employee.arel_table[:full_name],
+    "country" => Employee.arel_table[:country],
+    "department" => Employee.arel_table[:department],
+    "level" => Employee.arel_table[:level],
+    "salary_usd" => Employee.arel_table[:salary_usd],
+    "hired_on" => Employee.arel_table[:hired_on]
   }.freeze
 
   def initialize(params)
@@ -20,7 +20,7 @@ class EmployeeQuery
 
   def sorted_relation
     column, direction = parse_sort
-    relation.order(Arel.sql("#{column} #{direction}"))
+    relation.order(direction == :desc ? column.desc : column.asc)
   end
 
   private
@@ -57,9 +57,9 @@ class EmployeeQuery
     sort = @params[:sort].to_s.strip
     column_name, direction = sort.split(/\s+/, 2)
     column = SORT_COLUMNS[column_name]
-    return [ SORT_COLUMNS["full_name"], "ASC" ] unless column
+    return [ SORT_COLUMNS["full_name"], :asc ] unless column
 
-    direction = direction&.downcase == "desc" ? "DESC" : "ASC"
+    direction = direction&.downcase == "desc" ? :desc : :asc
     [ column, direction ]
   end
 end

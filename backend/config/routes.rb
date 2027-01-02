@@ -7,7 +7,7 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do
-      resources :employees, only: [:index, :show] do
+      resources :employees, only: [ :index, :show ] do
         patch :salary, on: :member
       end
       get "analytics/summary", to: "analytics#summary"
