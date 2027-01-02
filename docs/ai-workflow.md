@@ -72,6 +72,13 @@ This document tracks how GitHub Copilot was used across milestones, including ke
 - **Key architectural decisions & trade-offs:** Replaced dynamic sort SQL with Arel attributes and `asc`/`desc`, and replaced analytics group/order interpolation with a fixed whitelist of Arel attributes. RuboCop array-spacing offenses were corrected in generated/configuration/seed files.
 - **Bugs caught or refactored:** Brakeman flagged two whitelisted dynamic SQL paths as possible injection. The refactor removes interpolation from those paths. RuboCop reported 24 array-spacing offenses, all corrected. RSpec remained at 22 examples with 0 failures.
 
+## Milestone — Backend dependency security update
+
+- **Prompt / goal:** Resolve the Bundler Audit critical advisories reported for `image_processing` in the backend PR workflow.
+- **Files changed:** `backend/Gemfile`, `backend/Gemfile.lock`, `docs/ai-workflow.md`.
+- **Key architectural decisions & trade-offs:** Updated `image_processing` from the Rails scaffold `~> 1.2` constraint to `>= 2.0.3`, retaining Active Storage image variant support while using a patched release.
+- **Bugs caught or refactored:** Bundler Audit found critical command/code execution advisories in `image_processing 1.14.0`. The lockfile was updated to a patched 2.x release and the audit rerun.
+
 ## Milestone — PR-only backend test and conditional deploy workflows
 
 - **Prompt / goal:** Move the backend CI workflow to the repository root, run backend tests on pull requests targeting main, and gate backend/frontend deployments by changed paths and successful validation.
