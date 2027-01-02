@@ -29,7 +29,7 @@ class CreateSalaryManagement < ActiveRecord::Migration[8.1]
     add_index :employees, :level
     add_index :employees, :currency
     add_index :employees, :salary_usd
-    add_index :employees, [:country, :department]
+    add_index :employees, [ :country, :department ]
     add_foreign_key :employees, :fx_rates, column: :currency, primary_key: :currency
 
     create_table :salary_revisions do |t|
